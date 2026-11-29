@@ -146,5 +146,13 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script type='text/javascript' src="js/script.js"></script>
   <script src="js/gallery.js"></script>
+    <script>
+  // ポートフォリオ表示時にHerokuアプリを事前に起こす
+  window.addEventListener('load', () => {
+    [
+      'https://samurai-kitchen-order-834c5e463b12.herokuapp.com/'
+    ].forEach(url => fetch(url, { mode: 'no-cors' }).catch(() => {}));
+  });
+</script>
 </body>
 </html>

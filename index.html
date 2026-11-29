@@ -88,7 +88,7 @@
             <div class="skill-item">
               <p class="skill-img"><img src="img/skills/java.png" alt="java"></p>
               <div class="skill-body">
-                <h3 class="skill-name">JAVA</h3>
+                <h3 class="skill-name">JAVA/SpringBoot</h3>
                 <p class="skill-text">
                   JAVAのフレームワークSpring Bootを用いたバックエンド開発が可能です。</p>
               </div>
@@ -210,5 +210,16 @@
   </div>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script type='text/javascript' src="js/script.js"></script>
+  <script>
+  // ポートフォリオ表示時にHerokuアプリを事前に起こす
+  window.addEventListener('load', () => {
+    [
+      'https://samurai-kitchen-order-834c5e463b12.herokuapp.com/',
+      'https://samurai-store-heziyin-c8cb807194f4.herokuapp.com/',
+      'https://nagoyameshi-heziyin-d821338655bd.herokuapp.com/',
+      'https://chatbot-heziyin-4f76db168ad5.herokuapp.com/'
+    ].forEach(url => fetch(url, { mode: 'no-cors' }).catch(() => {}));
+  });
+</script>
 </body>
 </html>
