@@ -121,5 +121,27 @@
     ].forEach(url => fetch(url, { mode: 'no-cors' }).catch(() => {}));
   });
 </script>
+  <script>
+    // 1. ipify APIから訪問者のIPアドレスを取得
+  fetch('https://api.ipify.org?format=json')
+    .then(response => response.json())
+    .then(ipData => {
+      // 2. 取得したIPとページ情報をGASへ送信
+      fetch('https://script.google.com/macros/s/AKfycby0Vg6LBdn16Nb2PkaHG1yDgg9ttMHWmA58gtzgc8KG5sc2N8hg6ryYY5coqkPCoeMh/exec', {
+        method: 'POST',
+        mode: 'no-cors', // CORSエラーを回避して送信する設定
+        headers: {
+          'Content-Type': 'text/plain' // プリフライトリクエストを防ぐためtext/plainを指定
+        },
+        body: JSON.stringify({
+          ip: ipData.ip,
+          url: window.location.href,
+          referrer: document.referrer,
+          userAgent: navigator.userAgent
+        })
+      });
+    })
+    .catch(err => console.error('Log error:', err));
+  </script>
 </body>
 </html>
